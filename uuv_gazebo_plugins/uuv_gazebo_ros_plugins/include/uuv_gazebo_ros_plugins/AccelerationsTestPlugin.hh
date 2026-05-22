@@ -25,6 +25,8 @@
 #include <uuv_gazebo_plugins/HydrodynamicModel.hh>
 #include <uuv_gazebo_plugins/Def.hh>
 
+#include <boost/scoped_ptr.hpp>
+
 namespace gazebo
 {
 /// \brief Gazebo model plugin class for underwater objects
