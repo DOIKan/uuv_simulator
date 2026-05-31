@@ -32,6 +32,9 @@ HydrodynamicModel::HydrodynamicModel(sdf::ElementPtr _sdf,
   if (_sdf->HasElement("volume"))
     this->volume = _sdf->Get<double>("volume");
 
+  // Set volume scaling factor
+  if (_sdf->HasElement("scaling_volume"))
+    this->scalingVolume = _sdf->Get<double>("scaling_volume");
 
   // Reading the information for the metacentric width and length in the case
   // that the model is a surface vessel or floating object
@@ -253,6 +256,8 @@ HMFossen::HMFossen(sdf::ElementPtr _sdf,
   this->params.push_back("scaling_added_mass");
   // Set default value for the added mass's scaling vector
   this->scalingAddedMass = 1.0;
+  if (modelParams->HasElement("scaling_added_mass"))
+    this->scalingAddedMass = modelParams->Get<double>("scaling_added_mass");
   // Add added mass' scaling factor to the parameter list
   this->params.push_back("offset_added_mass");
   // Set default value for the added mass identity offset
@@ -288,6 +293,8 @@ HMFossen::HMFossen(sdf::ElementPtr _sdf,
   this->params.push_back("scaling_damping");
   // Setting the damping scaling default value
   this->scalingDamping = 1.0;
+  if (modelParams->HasElement("scaling_damping"))
+    this->scalingDamping = modelParams->Get<double>("scaling_damping");
 
   // Add the offset for the linear damping coefficients to the parameter list
   this->params.push_back("offset_linear_damping");
